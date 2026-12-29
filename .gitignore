@@ -7,3 +7,6 @@ server/data/*.log
 .tmp/
 .tmp-*
 *.log
+coverage/
+playwright-report/
+test-results/

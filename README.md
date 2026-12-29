@@ -56,6 +56,18 @@ Windows 下也可以直接双击项目根目录的 `start-backend.bat`：脚本�
 npm run test:api
 ```
 
+## 代码质量与测试
+
+项目已配置 ESLint、Prettier、Node 内置测试运行器与 Playwright 端到端测试，CI 在 GitHub Actions 中执行格式检查、Lint、类型检查/构建、单元测试、接口测试与 E2E 测试。
+
+```bash
+npm run format:check   # Prettier 格式检查
+npm run lint           # ESLint
+npm run test:unit      # 资源筛选/排序/对比等纯逻辑单元测试
+npm run test:e2e       # Playwright 浏览器端到端测试（首次需 npx playwright install chromium）
+npm run verify         # 格式检查 + Lint + 构建 + 单元测试 + 接口测试
+```
+
 ## 外部访问
 
 本机需保持开机联网，并让 8787 生产服务（`npm start`）保持运行。
@@ -93,12 +105,12 @@ npx --yes tunnelmole 8787
 
 仓库地址：<https://github.com/TORYNA5/ai-atlas>。本仓库用于小组提交 Web 编程期末大作业各部分代码，分支与分工对应如下：
 
-| 分支 | 负责人 | 负责模块 |
-| --- | --- | --- |
-| `main` | 全组 | 集成分支，保持可运行 |
-| `feat/resource` | 韩瑞凯 | 资源发现：模型库、资源详情、对比、国内中转、排行榜、收藏与资源报告 |
-| `feat/admin` | 李悦凯 | 投稿、审核与管理：账号与会话、审核、报告核验、链接检查、操作日志 |
-| `feat/community` | 张锦泽 | 社区与用户：社区页签、独立发帖、回复举报、主页、关注与帮助文档 |
+| 分支             | 负责人 | 负责模块                                                           |
+| ---------------- | ------ | ------------------------------------------------------------------ |
+| `main`           | 全组   | 集成分支，保持可运行                                               |
+| `feat/resource`  | 韩瑞凯 | 资源发现：模型库、资源详情、对比、国内中转、排行榜、收藏与资源报告 |
+| `feat/admin`     | 李悦凯 | 投稿、审核与管理：账号与会话、审核、报告核验、链接检查、操作日志   |
+| `feat/community` | 张锦泽 | 社区与用户：社区页签、独立发帖、回复举报、主页、关注与帮助文档     |
 
 完整约定（分支命名、提交格式、评审与合并方式）见 [docs/协作规范.md](docs/协作规范.md)。核心流程：
 
