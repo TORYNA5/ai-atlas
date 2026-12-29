@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+.tmp/
+.npm-cache/
+package-lock.json
+server/seed.json
+docs/
+*.docx
+*.pdf
+*.zip
