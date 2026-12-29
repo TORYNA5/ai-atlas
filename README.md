@@ -100,10 +100,11 @@ npx --yes tunnelmole 8787
 | `feat/admin` | 李悦凯 | 投稿、审核与管理：账号与会话、审核、报告核验、链接检查、操作日志 |
 | `feat/community` | 张锦泽 | 社区与用户：社区页签、独立发帖、回复举报、主页、关注与帮助文档 |
 
-提交步骤：
+完整约定（分支命名、提交格式、评审与合并方式）见 [docs/协作规范.md](docs/协作规范.md)。核心流程：
 
-1. 克隆仓库后切到自己的分支：`git switch feat/<模块>`。
-2. 修改后提交并推送：`git add . && git commit -m "<type>: <说明>" && git push`（首次推送加 `-u origin feat/<模块>`）。
-3. 在 GitHub 上从自己的分支向 `main` 发起 Pull Request，由组员检查后合并。
+1. 克隆仓库后切到自己的分支：`git switch feat/<模块>`，并先同步远端：`git pull --ff-only`。
+2. 只暂存本次相关文件：`git add <文件路径>`；按 `<type>(<scope>): <说明>` 提交，如 `feat(resource): 增加模型库筛选`，然后 `git push`（首次推送加 `-u origin feat/<模块>`）。
+3. 每完成一个可验收的子功能或里程碑，在 GitHub 上从自己的分支向 `main` 发起 Pull Request；至少由 1 名其他组员评审通过（共享/仓库文件另需组长确认），作者不得自审自并。
+4. 合并时使用 **Create a merge commit**，不要 Squash 或 Rebase，以保留每位组员的原始提交作为过程证据；合并后同步最新 `main` 到自己的模块分支。
 
-不要提交 `node_modules/`、`dist/`、`server/data/*.sqlite*` 与日志文件（已在 `.gitignore` 中忽略）。
+不要提交 `node_modules/`、`dist/`、`server/data/*.sqlite*` 与日志文件（已在 `.gitignore` 中忽略），也不要无脑 `git add .`。
