@@ -58,7 +58,7 @@ npm run test:api
 
 ## 代码质量与测试
 
-项目已配置 ESLint、Prettier、Node 内置测试运行器与 Playwright 端到端测试。
+项目已配置 ESLint、Prettier、Node 内置测试运行器与 Playwright 端到端测试，CI 在 GitHub Actions 中执行格式检查、Lint、类型检查/构建、单元测试、接口测试与 E2E 测试。
 
 ```bash
 npm run format:check   # Prettier 格式检查
